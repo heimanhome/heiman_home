@@ -35,7 +35,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pytest-cov pytest-asyncio homeassistant
           pip install -e custom_components/heiman_home/ || true
-          pip install heiman-connect==1.0.24
+          pip install heiman-connect==1.0.31
 
       - name: Run tests with coverage
         run: |

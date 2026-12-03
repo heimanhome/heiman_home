@@ -10,6 +10,6 @@
   "issue_tracker": "https://github.com/heimanhome/heiman_home/issues",
   "loggers": ["heimanconnect"],
   "quality_scale": "bronze",
-  "requirements": ["heiman-connect==1.0.30"],
-  "version": "1.0.5"
+  "requirements": ["heiman-connect==1.0.31"],
+  "version": "1.0.6"
 }
