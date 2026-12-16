@@ -647,20 +647,19 @@ class HeimanDataUpdateCoordinator(DataUpdateCoordinator[HeimanData]):
         """Convert numeric DBM value to signal strength level string.
 
         Args:
-            dbm_value: Signal strength in dBm (negative number)
+            dbm_value: Signal strength as reported by the platform (positive scale)
 
         Returns:
-            Signal level string: "strong", "medium", "weak", or "very_weak"
+            Signal level string: "Strong", "Medium", "Weak", or "Very Weak"
         """
-        # DBM values are typically negative numbers
-        # Closer to 0 = stronger signal
-        if dbm_value >= -50:
-            return "strong"
-        if dbm_value >= -65:
-            return "medium"
-        if dbm_value >= -75:
-            return "weak"
-        return "very_weak"
+        # Platform DBM uses a positive scale where higher values mean stronger signal
+        if dbm_value > 75:
+            return "Strong"
+        if dbm_value > 50:
+            return "Medium"
+        if dbm_value > 25:
+            return "Weak"
+        return "Very Weak"
 
     async def async_init_mqtt_client(self) -> None:
         """Initialize MQTT client for real-time updates."""

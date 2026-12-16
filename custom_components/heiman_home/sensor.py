@@ -156,6 +156,7 @@ class HeimanSensorEntity(CoordinatorEntity[HeimanDataUpdateCoordinator], SensorE
             "voltage": {"device_class": SensorDeviceClass.VOLTAGE, "key": "voltage"},
             "power": {"device_class": SensorDeviceClass.POWER, "key": "power"},
             "energy": {"device_class": SensorDeviceClass.ENERGY, "key": "energy"},
+            "consumption": {"device_class": SensorDeviceClass.ENERGY, "key": "energy"},
             "co_concentration": {
                 "device_class": SensorDeviceClass.CO,
                 "key": "co_concentration",

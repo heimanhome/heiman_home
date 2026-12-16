@@ -166,6 +166,7 @@ ENTITY_ICONS = {
         "SignalStrength": "mdi:signal",
         "TimeZone": "mdi:clock-time-nine-outline",
         "SignalLevel": "mdi:signal",
+        "RSSI": "mdi:signal",
     },
     # Switch Icons
     "switch": {
