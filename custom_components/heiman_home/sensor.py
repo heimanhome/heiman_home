@@ -161,6 +161,10 @@ class HeimanSensorEntity(CoordinatorEntity[HeimanDataUpdateCoordinator], SensorE
                 "device_class": SensorDeviceClass.CO,
                 "key": "co_concentration",
             },
+            "conc": {
+                "device_class": SensorDeviceClass.CO,
+                "key": "co_concentration",
+            },
             "signal_strength": {
                 "device_class": SensorDeviceClass.SIGNAL_STRENGTH,
                 "key": "signal_strength",

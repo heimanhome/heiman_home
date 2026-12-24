@@ -354,7 +354,7 @@ class HeimanSelectEntity(CoordinatorEntity[HeimanDataUpdateCoordinator], SelectE
                 "parentId": getattr(self._device, "parent_id", None),
             }
 
-        await self.coordinator.mqtt_client.async_write_property(
+        success = await self.coordinator.mqtt_client.async_write_property(
             device_id=self._device.device_id,
             product_id=self._device.product_id,
             property_identifiers=[self._property_identifier],
@@ -362,8 +362,19 @@ class HeimanSelectEntity(CoordinatorEntity[HeimanDataUpdateCoordinator], SelectE
             device_info=device_info,
         )
 
-        # Update current option immediately for better UX
-        self._current_option = option
+        if success:
+            # Sync cache so the next update doesn't revert the UI.
+            device = self.coordinator.get_device(self._device.device_id)
+            if device and self._property_identifier in device.properties:
+                device.properties[self._property_identifier].value = value
+            self._current_option = option
+            # Refresh dependent entities (e.g. TUI temperature sensor) immediately.
+            self.coordinator.async_update_listeners()
+        else:
+            # Write failed — restore from cache.
+            _LOGGER.warning("Failed to write %s=%s to device %s",self._property_identifier,value,self._device.device_id,)
+            self._update_current_option_from_cache()
+
         self.async_write_ha_state()
 
     @callback
